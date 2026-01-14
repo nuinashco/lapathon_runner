@@ -10,7 +10,7 @@ export const mavkaPath = env.MAVKA_PATH || '/Users/mark/мавка'
 export const AgentUrl = env.AGENT_URL || 'http://localhost:3000/text'
 
 // Timeout запитів до API агента
-export const agentTimeoutMs = 20_000
+export const agentTimeoutMs = 1_000_000
 
 // TODO: змініть це на вашу модель фідбеку, або зробіть `disableFeedback = true`
 // Протестувати можна через `console.log(await llmFeedback.invoke('Привіт'))`
@@ -29,14 +29,14 @@ export const llmFeedback = () =>
   //   }
   // })
 new ChatOpenAI({
-    model: 'gpt-4.1',
-    maxRetries: 3,
-    timeout: 30 * 1000, // 30 seconds
+  model: 'gpt-4.1',
+  maxRetries: 3,
+  timeout: 30 * 1000, // 30 seconds
   apiKey: env.OPENAI_API_KEY,
-    modelKwargs: {
-      seed: 42
-    }
-  })
+  modelKwargs: {
+    seed: 42
+  }
+})
 
 export const tmpFolder = '/tmp' // NOTE: without the trailing slash
 
