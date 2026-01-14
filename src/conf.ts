@@ -1,4 +1,4 @@
-import { AzureChatOpenAI } from '@langchain/openai'
+import { AzureChatOpenAI, ChatOpenAI } from '@langchain/openai'
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto'
 import { NodeTracerProvider, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-node'
 import { env } from 'bun'
@@ -16,14 +16,23 @@ export const agentTimeoutMs = 20_000
 // Протестувати можна через `console.log(await llmFeedback.invoke('Привіт'))`
 export const disableFeedback = false
 export const llmFeedback = () =>
-  new AzureChatOpenAI({
+  // new AzureChatOpenAI({
+  //   model: 'gpt-4.1',
+  //   maxRetries: 3,
+  //   timeout: 30 * 1000, // 30 seconds
+  //   azureOpenAIApiKey: env.AZURE_KEY,
+  //   azureOpenAIApiInstanceName: env.AZURE_INSTANCE,
+  //   azureOpenAIApiDeploymentName: 'gpt-4.1',
+  //   azureOpenAIApiVersion: '2025-04-01-preview',
+  //   modelKwargs: {
+  //     seed: 42
+  //   }
+  // })
+new ChatOpenAI({
     model: 'gpt-4.1',
     maxRetries: 3,
     timeout: 30 * 1000, // 30 seconds
-    azureOpenAIApiKey: env.AZURE_KEY,
-    azureOpenAIApiInstanceName: env.AZURE_INSTANCE,
-    azureOpenAIApiDeploymentName: 'gpt-4.1',
-    azureOpenAIApiVersion: '2025-04-01-preview',
+  apiKey: env.OPENAI_API_KEY,
     modelKwargs: {
       seed: 42
     }
